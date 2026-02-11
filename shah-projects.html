@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shah Projects - Create Spaces That Define You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover h3 {
+            color: white;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover li::before {
+            color: #fff;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .contact-card p {
+            color: #555;
+            word-wrap: break-word;
+        }
+
+        .contact-card a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: #2c3e50;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">SHAH PROJECTS</div>
+        <div class="tagline">CREATE SPACES THAT DEFINE YOU</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Practical Interior Solutions with Visual Appeal</h2>
+            <p>Founded by professionals with hands-on site experience, SHAH PROJECTS focuses on practical interior solutions that are easy to execute on-site while maintaining strong visual appeal.</p>
+        </div>
+    </section>
+
+    <!-- Reception Areas -->
+    <section id="reception">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Reception Areas</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="reception-1.png" alt="Reception Area 1">
+                    <div class="gallery-overlay">
+                        <h3>Modern Reception Design</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="reception-2.png" alt="Reception Area 2">
+                    <div class="gallery-overlay">
+                        <h3>Professional Welcome Space</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="reception-3.png" alt="Reception Area 3">
+                    <div class="gallery-overlay">
+                        <h3>Contemporary Reception</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Spaces -->
+    <section id="office">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Office Spaces</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="office-1.png" alt="Office Space 1">
+                    <div class="gallery-overlay">
+                        <h3>Productive Workspace</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="office-2.png" alt="Office Space 2">
+                    <div class="gallery-overlay">
+                        <h3>Modern Office Design</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="office-3.png" alt="Office Space 3">
+                    <div class="gallery-overlay">
+                        <h3>Collaborative Environment</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bedrooms -->
+    <section id="bedrooms">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Bedrooms</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="bedroom-1.png" alt="Bedroom 1">
+                    <div class="gallery-overlay">
+                        <h3>Luxurious Bedroom</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="bedroom-2.png" alt="Bedroom 2">
+                    <div class="gallery-overlay">
+                        <h3>Elegant Sleeping Space</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="bedroom-3.png" alt="Bedroom 3">
+                    <div class="gallery-overlay">
+                        <h3>Contemporary Bedroom</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Villa Living Rooms -->
+    <section id="living">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Villa Living Rooms</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="living-1.png" alt="Villa Living Room 1">
+                    <div class="gallery-overlay">
+                        <h3>Spacious Villa Living</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="living-2.png" alt="Villa Living Room 2">
+                    <div class="gallery-overlay">
+                        <h3>Elegant Living Space</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="living-3.png" alt="Villa Living Room 3">
+                    <div class="gallery-overlay">
+                        <h3>Luxury Villa Interior</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Landscapes -->
+    <section id="landscapes">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Landscapes</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="landscape-1.png" alt="Landscape 1">
+                    <div class="gallery-overlay">
+                        <h3>Beautiful Garden Design</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="landscape-2.png" alt="Landscape 2">
+                    <div class="gallery-overlay">
+                        <h3>Outdoor Living Space</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="landscape-3.png" alt="Landscape 3">
+                    <div class="gallery-overlay">
+                        <h3>Natural Landscape</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bathrooms -->
+    <section id="bathrooms">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Bathrooms</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="bathroom-1.png" alt="Bathroom 1">
+                    <div class="gallery-overlay">
+                        <h3>Luxury Bathroom</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="bathroom-2.png" alt="Bathroom 2">
+                    <div class="gallery-overlay">
+                        <h3>Modern Bathroom Design</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="bathroom-3.png" alt="Bathroom 3">
+                    <div class="gallery-overlay">
+                        <h3>Elegant Washroom</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facades -->
+    <section id="facades">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Facades</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-animate">
+                    <img src="facade-1.png" alt="Facade 1">
+                    <div class="gallery-overlay">
+                        <h3>Contemporary Facade</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="facade-2.png" alt="Facade 2">
+                    <div class="gallery-overlay">
+                        <h3>Modern Exterior Design</h3>
+                    </div>
+                </div>
+                <div class="gallery-item scroll-animate">
+                    <img src="facade-3.png" alt="Facade 3">
+                    <div class="gallery-overlay">
+                        <h3>Architectural Facade</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card scroll-animate">
+                    <h3>2D & 3D Interior Designing</h3>
+                    <ul>
+                        <li>Layouts, elevations, sections</li>
+                        <li>High-quality 3D visuals</li>
+                        <li>Client approval renderings</li>
+                    </ul>
+                </div>
+                <div class="service-card scroll-animate">
+                    <h3>As-Built Drawing</h3>
+                    <ul>
+                        <li>Accurate site measurements</li>
+                        <li>Updated drawings as per executed</li>
+                        <li>Documentation services</li>
+                    </ul>
+                </div>
+                <div class="service-card scroll-animate">
+                    <h3>Modular Furniture</h3>
+                    <ul>
+                        <li>Isometric view design</li>
+                        <li>Production-ready drawings</li>
+                        <li>Custom furniture solutions</li>
+                    </ul>
+                </div>
+                <div class="service-card scroll-animate">
+                    <h3>Project Estimation</h3>
+                    <ul>
+                        <li>Quantity take-offs</li>
+                        <li>Material-based estimates</li>
+                        <li>Accurate cost planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title scroll-animate">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-card scroll-animate">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:shahprojects.info@gmail.com">shahprojects.info@gmail.com</a></p>
+                </div>
+                <div class="contact-card scroll-animate">
+                    <div class="contact-icon">📱</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:8088517739">80885-17739</a></p>
+                </div>
+                <div class="contact-card scroll-animate">
+                    <div class="contact-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>BMTC Complex, Outer Ring Rd, Old Madiwala, Kuvempu Nagar, BTM 2nd Stage, BTM Layout, Bengaluru, Karnataka 560076</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Shah Projects. All rights reserved.</p>
+            <p>Create Spaces That Define You</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add stagger animation delay to gallery items
+        document.querySelectorAll('.gallery-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Add stagger animation delay to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.15}s`;
+        });
+
+        // Add stagger animation delay to contact cards
+        document.querySelectorAll('.contact-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+    </script>
+</body>
+</html>
